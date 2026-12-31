@@ -1,0 +1,22 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, sign and check the APK
+        run: bash android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NewYearCountdown-apk
+          path: out/NewYearCountdown.apk
+          if-no-files-found: error
